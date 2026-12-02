@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+
+  <!-- Íconos y configuración para acceso directo en móvil -->
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/SKMRbvrc/Logotipo-minimalista-SISCO-en-blanco-y-negro.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://i.postimg.cc/SKMRbvrc/Logotipo-minimalista-SISCO-en-blanco-y-negro.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SISCO - Clientes">
+  <meta name="theme-color" content="#0b3b6f">
+
+  <!-- Tipografía geométrica fina y futurista para SISCO -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Carga de Bootstrap 5 y FontAwesome para soportar las clases del acordeón e íconos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* Estilos Generales Modernos y Profesionales */
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F0F1FF;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container-custom {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px;
+      box-sizing: border-box;
+    }
+
+    /* Secciones de Pantalla */
+    .view-section {
+      display: none;
+    }
+
+    /* Vista de login: Contenedor de pantalla dividida al 100% */
+    #loginView.active-view {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #ffffff;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    #dashboardView.active-view {
+      display: block;
+      width: 100%;
+    }
+
+    .active-view {
+      display: block;
+    }
+
+    /* Panel Izquierdo: Fotos Dinámicas + Texto Inferior */
+    .login-photo-panel {
+      position: relative;
+      width: 55%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0b3b6f;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px 48px;
+      box-sizing: border-box;
+    }
+
+    .login-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1.5s ease-in-out;
+      z-index: 1;
+    }
+
+    .login-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11, 59, 111, 0.35) 0%, rgba(11, 15, 25, 0.80) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .login-photo-caption {
+      position: relative;
+      z-index: 3;
+      max-width: 520px;
+      color: #ffffff;
+    }
+
+    .login-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 14px;
+    }
+
+    .login-photo-caption h3 {
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+    }
+
+    .login-photo-caption p {
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0;
+      color: #e2e8f0;
+    }
+
+    /* Panel Derecho: Logo Arriba + Formulario */
+    .login-form-panel {
+      position: relative;
+      width: 45%;
+      min-width: 340px;
+      height: 100%;
+      background-color: #ffffff;
+      border-left: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 36px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      z-index: 5;
+    }
+
+    .login-right-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .login-logo-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(11, 59, 111, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .login-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.25);
+    }
+
+    .sisco-brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #0b3b6f;
+      margin: 0;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .sisco-client-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0b3b6f;
+      margin-top: 4px;
+    }
+
+    .login-form-wrapper {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 28px 30px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(11, 59, 111, 0.06);
+      box-sizing: border-box;
+    }
+
+    .login-card h2 {
+      margin-top: 0;
+      color: #0b3b6f;
+      text-align: center;
+      margin-bottom: 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .login-card-sub {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 14px;
+      background-color: #f8fafc;
+      color: #1e293b;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #0b3b6f;
+    }
+
+    .btn-custom {
+      width: 100%;
+      padding: 13px 16px;
+      background-color: #0b3b6f;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 8px;
+      letter-spacing: 0.4px;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    .btn-custom:hover {
+      background-color: #002855;
+      color: white;
+    }
+
+    .error-msg {
+      color: #c0392b;
+      font-size: 13px;
+      margin-top: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .login-footer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+    }
+
+    .watermark {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.55;
+    }
+
+    .watermark strong {
+      color: #0b3b6f;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .portal-subtle-tag {
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #94a3b8;
+    }
+
+    @media(max-width: 768px) {
+      #loginView.active-view {
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      .login-photo-panel {
+        display: none;
+      }
+      .login-form-panel {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        min-height: 100vh;
+        border-left: none;
+        padding: 24px 20px;
+      }
+      .login-card {
+        padding: 22px 20px;
+      }
+    }
+
+    /* Estilos Dashboard Interno */
+    .header-panel {
+      background: #032463;
+      color: white;
+      padding: 20px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .header-panel h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+    }
+
+    .logout-btn {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: 0 6px 18px rgba(11, 59, 111, 0.05);
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0b3b6f;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #002855;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      color: #2c3e50;
+      border-bottom: 2px solid #bdc3c7;
+      padding-bottom: 5px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      overflow-x: auto;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+
+    .container-custom > table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .container-custom > table th {
+      background-color: #e2e7ef;
+      color: #032463;
+      padding: 12px 10px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      border-bottom: 2px solid #cbd5e1;
+      z-index: 10;
+      vertical-align: middle;
+    }
+
+    .container-custom > table td {
+      padding: 10px;
+      border-bottom: 1px solid #ebeef5;
+      vertical-align: middle;
+    }
+
+    .empty-row {
+      text-align: center;
+      color: #909399;
+      padding: 20px;
+      font-style: italic;
+    }
+
+    .status-apto {
+      color: #2e7d32 !important;
+      font-weight: bold;
+    }
+
+    .status-condiciones {
+      color: #b7950b !important;
+      font-weight: bold;
+    }
+
+    .status-no-apto {
+      color: #c0392b !important;
+      font-weight: bold;
+    }
+
+    .loader {
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #3498db;
+    }
+
+    /* ==========================================================
+       ESTILOS DEL MODAL POPUP CON BLUR Y CARRUSEL DE PLANES SMI
+       ========================================================== */
+    .modal-planes-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .modal-planes-overlay.active {
+      display: flex;
+    }
+
+    .modal-planes-content {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      animation: modalFadeIn 0.25s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .btn-close-modal {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 36px;
+      height: 36px;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 50%;
+      color: #333;
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 30;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+
+    .btn-close-modal:hover {
+      background-color: #f1f5f9;
+      color: #c0392b;
+      transform: scale(1.1);
+    }
+
+    /* Contenedor e Interfaz del Carrusel */
+    .carousel-container {
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #002855;
+      color: white;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav-arrow:hover {
+      background: #1e3a8a;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .arrow-left { left: 10px; }
+    .arrow-right { right: 10px; }
+
+    .plan-card {
+      padding: 10px 25px;
+    }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .dots-container {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #002855;
+      width: 24px;
+      border-radius: 10px;
+    }
+
+    @media print {
+      body { background: #ffffff !important; }
+      #loginView, #modalPlanes, .btn, .nav-tab-custom, #barraHerramientasEquipos, .accion-cliente-btn {
+        display: none !important;
+      }
+      .collapse { display: block !important; }
+      .container-custom { max-width: 100% !important; padding: 0 !important; }
+    }
+
+    .sisco-dash-header {
+      background: linear-gradient(125deg, #0b3b6f 0%, #032463 55%, #00183d 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(3, 36, 99, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sisco-dash-header::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .sisco-dash-logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background-color: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .sisco-dash-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.22);
+    }
+
+    .sisco-dash-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #bae6fd;
+    }
+
+    .sisco-empresa-title {
+      font-size: 26px;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+
+    .sisco-dash-subtitle {
+      font-size: 13px;
+      margin-top: 4px !important;
+    }
+
+    .sisco-plan-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sisco-btn-planes {
+      background-color: #ffffff;
+      color: #0b3b6f;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sisco-btn-planes:hover {
+      background-color: #eff6ff;
+      color: #002855;
+      transform: translateY(-1px);
+    }
+
+    .sisco-btn-logout {
+      background-color: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .sisco-btn-logout:hover {
+      background-color: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .sisco-dash-header {
+        padding: 18px 18px;
+        border-radius: 14px;
+      }
+      .sisco-empresa-title {
+        font-size: 21px;
+      }
+    }
+
+    /* ==========================================================
+       ESTILOS SISCO - DATOS DE CUENTA, PESTAÑAS, HERRAMIENTAS Y MODALES
+       ========================================================== */
+    .sisco-account-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px 26px;
+      box-shadow: 0 8px 24px rgba(11, 59, 111, 0.06);
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #0b3b6f;
+      margin-bottom: 24px;
+    }
+
+    .sisco-section-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0b3b6f;
+      letter-spacing: 0.2px;
+    }
+
+    .sisco-data-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 20px;
+    }
+
+    .sisco-data-box {
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 10px 14px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sisco-data-box:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
+    .sisco-data-box strong {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+
+    .sisco-data-box span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .sisco-btn-primary {
+      background: linear-gradient(135deg, #0b3b6f 0%, #032463 100%);
+      color: #ffffff !important;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      padding: 8px 16px;
+      box-shadow: 0 4px 12px rgba(11, 59, 111, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .sisco-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(11, 59, 111, 0.26);
+      opacity: 0.96;
+    }
+
+    .sisco-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 18px 0;
+    }
+
+    .nav-tab-custom {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-weight: 600;
+      font-size: 13.5px;
+      border-radius: 12px;
+      padding: 10px 18px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-tab-custom:hover {
+      background-color: #f8fafc;
+      border-color: #0b3b6f;
+      color: #0b3b6f;
+      transform: translateY(-1px);
+    }
+
+    .nav-tab-custom.active {
+      background: linear-gradient(135deg, #0b3b6f 0%, #032463 100%);
+      color: #ffffff !important;
+      border-color: #032463;
+      box-shadow: 0 6px 14px rgba(3, 36, 99, 0.2);
+    }
+
+    .nav-tab-custom.bloqueado {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background-color: #f1f5f9;
+      color: #94a3b8;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .sisco-toolbar {
+      background: #ffffff;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 14px !important;
+      padding: 14px 16px !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .sisco-toolbar .form-control,
+    .sisco-toolbar .form-select {
+      border-radius: 9px;
+      border-color: #cbd5e1;
+      background-color: #f8fafc;
+      font-size: 13px;
+    }
+
+    .sisco-toolbar .form-control:focus,
+    .sisco-toolbar .form-select:focus {
+      background-color: #ffffff;
+      border-color: #0b3b6f;
+      box-shadow: 0 0 0 3px rgba(11, 59, 111, 0.1);
+    }
+
+    .sisco-toolbar .btn {
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+    }
+
+    .sisco-module-placeholder {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .sisco-module-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0b3b6f;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sisco-modal .modal-content {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .sisco-modal .modal-header {
+      background: linear-gradient(125deg, #0b3b6f 0%, #032463 100%);
+      padding: 16px 22px;
+      border-bottom: none;
+    }
+
+    .sisco-modal .modal-body .form-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .sisco-modal .modal-body .form-control,
+    .sisco-modal .modal-body .form-select {
+      border-radius: 9px;
+      border-color: #cbd5e1;
+      background-color: #f8fafc;
+      font-size: 13px;
+    }
+
+    .sisco-modal .modal-body .form-control:focus,
+    .sisco-modal .modal-body .form-select:focus {
+      background-color: #ffffff;
+      border-color: #0b3b6f;
+      box-shadow: 0 0 0 3px rgba(11, 59, 111, 0.1);
+    }
+
+    .sisco-modal .modal-footer {
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 22px;
+    }
+
+    @media (max-width: 992px) {
+      .sisco-data-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 576px) {
+      .sisco-data-grid {
+        grid-template-columns: 1fr;
+      }
+      .sisco-account-card {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-custom">
+
+    <!-- Vista de Login -->
+    <div id="loginView" class="view-section active-view">
+
+      <!-- Lado Izquierdo: Fotos Dinámicas -->
+      <div class="login-photo-panel">
+        <div id="bg1" class="login-bg" style="opacity: 1;"></div>
+        <div id="bg2" class="login-bg" style="opacity: 0;"></div>
+        <div class="login-photo-overlay"></div>
+
+        <div class="login-photo-caption">
+          <div class="login-pill">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Inspecciones y Certificaciónes</span>
+          </div>
+          <h3>Control centralizado y trazabilidad operativa</h3>
+          <p>Consultá información, estados y reportes de tus equipos desde una plataforma unica.</p>
+        </div>
+      </div>
+
+      <!-- Lado Derecho: Logo Arriba + Formulario -->
+      <div class="login-form-panel">
+        <div class="login-right-top">
+          <div class="login-logo-box">
+            <img
+              src="https://i.postimg.cc/SKMRbvrc/Logotipo-minimalista-SISCO-en-blanco-y-negro.png"
+              alt="Logo SISCO"
+            >
+          </div>
+          <h1 class="sisco-brand-title">SISCO</h1>
+          <span class="sisco-client-tag">Clientes</span>
+        </div>
+
+        <div class="login-form-wrapper">
+          <div class="login-card">
+            <h2>¡Bienvenidos!</h2>
+            <p class="login-card-sub">Ingresá con tus credenciales otorgadas</p>
+
+            <div class="form-group">
+              <label for="txtUsuario">Usuario</label>
+              <input type="text" id="txtUsuario" placeholder="Ingrese su usuario">
+            </div>
+            <div class="form-group">
+              <label for="txtPassword">Contraseña</label>
+              <input type="password" id="txtPassword" placeholder="Ingrese su contraseña">
+            </div>
+            <button type="button" class="btn-custom" onclick="ejecutarLogin()">Ingresar al Sistema</button>
+            <div id="loader" class="loader">Verificando credenciales... Buscando registros...</div>
+            <div id="errorMsg" class="error-msg"></div>
+          </div>
+        </div>
+
+        <div class="login-footer">
+          <div class="watermark">
+            <strong>SMI ARGENTINA System</strong>
+            comercial@smiargentina.com | +54 9 116654-6569<br>
+            Venezuela 4109, Villa Martelli, Vicente López<br>
+            WWW.SMIARGENTINA.COM
+          </div>
+          <div class="portal-subtle-tag">Portal Corporativo</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Vista Dashboard Interna -->
+    <div id="dashboardView" class="view-section">
+
+      <!-- ENCABEZADO PROFESIONAL SISCO -->
+      <div class="sisco-dash-header mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+
+          <!-- Marca + Nombre de Empresa -->
+          <div class="d-flex align-items-center gap-3">
+            <div class="sisco-dash-logo-box">
+              <img
+                src="https://i.postimg.cc/SKMRbvrc/Logotipo-minimalista-SISCO-en-blanco-y-negro.png"
+                alt="Logo SISCO"
+              >
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="sisco-dash-eyebrow">SISCO · Portal de Clientes</span>
+              </div>
+              <h2 id="lblNombreEmpresa" class="m-0 fw-bold text-white sisco-empresa-title">CLADD</h2>
+              <p class="m-0 text-light opacity-75 sisco-dash-subtitle">
+                Historial completo de Equipos, Inspecciones Técnicas y Obleas Emitidas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Acciones: Plan + Botón Ver Planes + Cerrar Sesión -->
+          <div class="d-flex flex-column align-items-start align-items-md-end gap-2 w-100 w-md-auto">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <div class="sisco-plan-pill">
+                <i class="fa-solid fa-award me-1 text-info"></i>
+                <span>Plan:</span>
+                <strong id="lblMembresia" class="text-white">SMI ESSENTIAL</strong>
+              </div>
+
+              <button
+                type="button"
+                onclick="abrirModalPlanes()"
+                class="btn btn-sm sisco-btn-planes"
+              >
+                <i class="fa-solid fa-gem me-1"></i> Ver Planes
+              </button>
+
+              <button
+                type="button"
+                onclick="logout()"
+                class="btn btn-sm sisco-btn-logout"
+              >
+                <i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar Sesión
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DATOS DE LA CUENTA -->
+      <div class="sisco-account-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-light" style="width: 34px; height: 34px; color: #0b3b6f;">
+              <i class="fa-solid fa-building"></i>
+            </span>
+            <h3 class="m-0 sisco-section-heading">Datos de la Cuenta</h3>
+          </div>
+          <a id="btnDrive" href="#" target="_blank" class="btn btn-sm d-none sisco-btn-primary">
+            <i class="fa-solid fa-folder-open me-2"></i>Ver Documentación
+          </a>
+        </div>
+
+        <div class="sisco-data-grid">
+          <div class="sisco-data-box">
+            <strong>ID CLIENTE</strong>
+            <span id="cliId">-</span>
+          </div>
+          <div class="sisco-data-box">
+            <strong>RAZÓN SOCIAL / CLIENTE</strong>
+            <span id="cliNombre">-</span>
+          </div>
+          <div class="sisco-data-box">
+            <strong>DIRECCIÓN</strong>
+            <span id="cliDireccion">-</span>
+          </div>
+          <div class="sisco-data-box">
+            <strong>CONTACTO</strong>
+            <span id="cliContacto">-</span>
+          </div>
+          <div class="sisco-data-box">
+            <strong>TELÉFONO</strong>
+            <span id="cliTelefono">-</span>
+          </div>
+          <div class="sisco-data-box">
+            <strong>EMAIL</strong>
+            <span id="cliEmail">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESUMEN RÁPIDO DE FLOTA Y VENCIMIENTOS -->
+      <div id="resumenFlotaPanel" class="row g-3 mb-4"></div>
+
+      <!-- PESTAÑAS DE NAVEGACIÓN -->
+      <div class="sisco-tabs-bar" id="contenedorPestanas">
+        <button class="nav-tab-custom active" id="tabEquipos" onclick="cambiarPestana('equipos')">
+          <i class="fa-solid fa-list-check me-2"></i>Equipos e Historial
+        </button>
+
+        <button class="nav-tab-custom" id="tabMantenimientos" onclick="cambiarPestana('mantenimientos')">
+          <i class="fa-solid fa-screwdriver-wrench me-2"></i>Mantenimientos
+        </button>
+
+        <button class="nav-tab-custom" id="tabReparaciones" onclick="cambiarPestana('reparaciones')">
+          <i class="fa-solid fa-wrench me-2"></i>Reparaciones
+        </button>
+      </div>
+
+      <!-- VISTAS CONTENEDORAS -->
+      <div id="vistaEquipos" class="pestana-contenido">
+        <div id="barraHerramientasEquipos" class="sisco-toolbar mb-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <div class="d-flex flex-wrap gap-2 align-items-center flex-grow-1">
+            <div class="position-relative flex-grow-1" style="max-width: 320px; min-width: 210px;">
+              <input
+                type="text"
+                id="filtroEquiposInput"
+                onkeyup="filtrarAcordeonEquipos()"
+                class="form-control form-control-sm"
+                placeholder="Buscar por ID, equipo, capacidad o ubicación..."
+              >
+            </div>
+            <select
+              id="filtroObleaSelect"
+              onchange="filtrarAcordeonEquipos()"
+              class="form-select form-select-sm"
+              style="max-width: 210px;"
+            >
+              <option value="TODOS">Todas las obleas</option>
+              <option value="VIGENTE">Obleas vigentes</option>
+              <option value="POR_VENCER">Por vencer (30 días)</option>
+              <option value="VENCIDA">Obleas vencidas</option>
+              <option value="SIN_OBLEA">Sin oblea</option>
+            </select>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" onclick="alternarAcordeones(true)" class="btn btn-outline-secondary btn-sm">
+              <i class="fa-solid fa-angles-down me-1"></i>Expandir
+            </button>
+            <button type="button" onclick="alternarAcordeones(false)" class="btn btn-outline-secondary btn-sm">
+              <i class="fa-solid fa-angles-up me-1"></i>Contraer
+            </button>
+            <button type="button" onclick="exportarFlotaCSV()" class="btn btn-outline-primary btn-sm">
+              <i class="fa-solid fa-file-csv me-1"></i>Exportar CSV
+            </button>
+            <button type="button" onclick="window.print()" class="btn btn-outline-dark btn-sm">
+              <i class="fa-solid fa-print me-1"></i>Imprimir
+            </button>
+          </div>
+        </div>
+
+        <div id="acordeonEquipos"></div>
+      </div>
+
+      <div id="vistaMantenimientos" class="pestana-contenido d-none">
+        <div class="sisco-module-placeholder">
+          <div class="sisco-module-badge">
+            <i class="fa-solid fa-clock"></i> En desarrollo
+          </div>
+          <h5 class="fw-bold mb-1" style="color: #0b3b6f;">
+            <i class="fa-solid fa-screwdriver-wrench me-2"></i>Módulos de Mantenimiento
+          </h5>
+          <p class="text-muted small mb-0">Próximamente disponible para su plan.</p>
+        </div>
+      </div>
+
+      <div id="vistaReparaciones" class="pestana-contenido d-none">
+        <div class="sisco-module-placeholder">
+          <div class="sisco-module-badge">
+            <i class="fa-solid fa-clock"></i> En desarrollo
+          </div>
+          <h5 class="fw-bold mb-1" style="color: #0b3b6f;">
+            <i class="fa-solid fa-wrench me-2"></i>Módulos de Reparación
+          </h5>
+          <p class="text-muted small mb-0">Próximamente disponible para su plan.</p>
+        </div>
+      </div>
+
+    </div> <!-- Cierre dashboardView -->
+
+  </div> <!-- Cierre container-custom -->
+
+  <!-- ==========================================================
+       MODAL POPUP EMERGENTE CON BLUR PARA PLANES SMI / SISCO
+       ========================================================== -->
+  <div id="modalPlanes" class="modal-planes-overlay" onclick="cerrarModalPlanesAfuera(event)">
+    <div class="modal-planes-content" onclick="event.stopPropagation()">
+
+      <!-- Botón Cerrar (X) -->
+      <button class="btn-close-modal" onclick="cerrarModalPlanes()" title="Cerrar">&times;</button>
+
+      <!-- CARRUSEL INTERACTIVO DE PLANES -->
+      <div class="carousel-container">
+        <button class="nav-arrow arrow-left" id="prevBtn" onclick="changePlan(-1)">❮</button>
+
+        <div class="plan-card" id="planCard">
+          <!-- Contenido inyectado dinámicamente mediante JS -->
+        </div>
+
+        <button class="nav-arrow arrow-right" id="nextBtn" onclick="changePlan(1)">❯</button>
+
+        <div class="dots-container" id="dotsContainer"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL DE INTERACCIÓN DEL CLIENTE (SOLICITUD DE INSPECCIÓN / REPORTE DE FALLA) -->
+  <div class="modal fade sisco-modal" id="modalInteraccionCliente" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header text-white">
+          <h5 class="modal-title fw-bold" id="tituloModalInteraccion" style="font-size: 16px;">Solicitud</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="interaccionAccion">
+          <div class="mb-3">
+            <label class="form-label fw-bold">Equipo seleccionado</label>
+            <input type="text" id="interaccionEquipoLabel" class="form-control form-control-sm bg-light fw-semibold" readonly>
+            <input type="hidden" id="interaccionIdEquipo">
+            <input type="hidden" id="interaccionNombreEquipo">
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label for="interaccionUrgencia" class="form-label fw-bold">Prioridad / Urgencia</label>
+              <select id="interaccionUrgencia" class="form-select form-select-sm">
+                <option value="Normal">Normal</option>
+                <option value="Alta">Alta</option>
+                <option value="Urgente / Parada de equipo">Urgente / Parada de equipo</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="interaccionFecha" class="form-label fw-bold">Fecha sugerida</label>
+              <input type="date" id="interaccionFecha" class="form-control form-control-sm">
+            </div>
+          </div>
+          <div class="mb-0">
+            <label for="interaccionDetalle" class="form-label fw-bold">Detalle / Observaciones</label>
+            <textarea id="interaccionDetalle" rows="4" class="form-control form-control-sm" placeholder="Describí lo que necesitás o el síntoma detectado..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-sm px-3 rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnEnviarInteraccion" onclick="enviarInteraccionCliente()" class="btn btn-sm px-4 rounded-pill sisco-btn-primary">
+            Enviar Solicitud
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REUTILIZABLE DE DETALLE DE EQUIPO -->
+  <div class="modal fade sisco-modal" id="modalDetalleEquipo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header text-white">
+          <h5 class="modal-title fw-bold" id="tituloModalDetalleEquipo" style="font-size: 16px;">
+            <i class="fa-solid fa-truck-ramp-box me-2"></i>Ficha Técnica
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="cuerpoModalDetalleEquipo"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm px-4 rounded-pill" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script JS de Bootstrap necesario para el funcionamiento interactivo del Acordeón -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby-QL_p9vqirXwlDiYALBzJRL81zXGv5yGW6-ZaqggMiO_Q_GvA1S4d6g_FzneD5XdG/exec";
+
+    var fotosSlideshow = [
+      "https://lh3.googleusercontent.com/d/1R614UcyKjdMKUW1CD2blQJMfjMEqICzZ",
+      "https://lh3.googleusercontent.com/d/1nCZSjeHawH4dEQCdeLg2GUc2n7Gp3hSL",
+      "https://lh3.googleusercontent.com/d/1IA8tt3sBUcfw3fh9VqkgV_mQaY72JSHE"
+    ];
+    var indexFotoActual = 0;
+
+    window.sesionClienteActual = {
+      usuario: "",
+      idCliente: "",
+      cliente: "",
+      membresia: "SMI ESSENTIAL",
+      equipos: [],
+      inspecciones: [],
+      obleas: []
+    };
+
+    function escaparHTML(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function precargarImagenes() {
+      fotosSlideshow.forEach(function(url) {
+        var img = new Image();
+        img.src = url;
+      });
+    }
+
+    function iniciarSlideshow() {
+      var bg1 = document.getElementById("bg1");
+      var bg2 = document.getElementById("bg2");
+      if (!bg1 || !bg2 || fotosSlideshow.length === 0) return;
+
+      bg1.style.backgroundImage = "url('" + fotosSlideshow[0] + "')";
+      if (fotosSlideshow.length > 1) {
+        bg2.style.backgroundImage = "url('" + fotosSlideshow[1] + "')";
+      }
+
+      var capaActiva = bg1;
+      var capaOculta = bg2;
+
+      setInterval(function() {
+        if (fotosSlideshow.length <= 1) return;
+
+        indexFotoActual = (indexFotoActual + 1) % fotosSlideshow.length;
+        var siguienteIndex = (indexFotoActual + 1) % fotosSlideshow.length;
+
+        capaActiva.style.opacity = 0;
+        capaOculta.style.opacity = 1;
+
+        var temporal = capaActiva;
+        capaActiva = capaOculta;
+        capaOculta = temporal;
+
+        setTimeout(function() {
+          capaOculta.style.backgroundImage = "url('" + fotosSlideshow[siguienteIndex] + "')";
+        }, 1500);
+      }, 5000);
+    }
+
+    function ejecutarLogin() {
+      var user = document.getElementById("txtUsuario").value;
+      var pass = document.getElementById("txtPassword").value;
+      var errorDiv = document.getElementById("errorMsg");
+      var loader = document.getElementById("loader");
+
+      if (!user || !pass) {
+        mostrarError("Por favor complete todos los campos.");
+        return;
+      }
+
+      errorDiv.style.display = "none";
+      loader.style.display = "block";
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({ accion: "login", usuario: user, password: pass })
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error("Servidor no respondió correctamente (Código " + res.status + ")");
+        return res.json();
+      })
+      .then(function(response) {
+        loader.style.display = "none";
+        if (response.success) {
+          window.sesionClienteActual = {
+            usuario: user.trim(),
+            idCliente: response.datosCliente.ID_CLIENTE || response.datosCliente["ID CLIENTE"] || "",
+            cliente: response.datosCliente.CLIENTE || "",
+            membresia: response.membresia || "SMI ESSENTIAL",
+            equipos: response.equipos || [],
+            inspecciones: response.inspecciones || [],
+            obleas: response.obleas || []
+          };
+          renderizarDashboard(response);
+        } else {
+          mostrarError(response.message);
+        }
+      })
+      .catch(function(err) {
+        loader.style.display = "none";
+        mostrarError("Error de conexión: " + err.message);
+      });
+    }
+
+    function mostrarError(msg) {
+      var errorDiv = document.getElementById("errorMsg");
+      errorDiv.innerText = msg;
+      errorDiv.style.display = "block";
+    }
+
+    function parsearFechaLocal(strFecha) {
+      if (!strFecha) return null;
+      var limpia = String(strFecha).trim();
+      var partes = limpia.split(/[-\/]/);
+      if (partes.length === 3) {
+        var d = partes[0].length === 4
+          ? new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]))
+          : new Date(Number(partes[2]), Number(partes[1]) - 1, Number(partes[0]));
+        if (!isNaN(d.getTime())) {
+          d.setHours(0, 0, 0, 0);
+          return d;
+        }
+      }
+      return null;
+    }
+
+    function evaluarEstadoOblea(obleaObj) {
+      if (!obleaObj) return { estado: "SIN_OBLEA", label: "Sin Oblea", badgeClass: "bg-secondary" };
+      var vencStr = obleaObj["FECHA VENCIMIENTO"] || obleaObj["FECHA_VENCIMIENTO"] || obleaObj.fechaVencimiento || "";
+      var fechaVenc = parsearFechaLocal(vencStr);
+      if (!fechaVenc) return { estado: "VIGENTE", label: "Vigente", badgeClass: "bg-success" };
+
+      var hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+      var dias = Math.ceil((fechaVenc.getTime() - hoy.getTime()) / (1000 * 3600 * 24));
+
+      if (dias < 0) {
+        return { estado: "VENCIDA", label: "Vencida", badgeClass: "bg-danger" };
+      }
+      if (dias <= 30) {
+        return { estado: "POR_VENCER", label: "Por vencer", badgeClass: "bg-warning text-dark" };
+      }
+      return { estado: "VIGENTE", label: "Vigente", badgeClass: "bg-success" };
+    }
+
+    function obtenerObleaMasReciente(idEq, datosObleas) {
+      var matches = (datosObleas || []).filter(function(ob) {
+        var eqId = ob["ID EQUIPO"] || ob.ID_EQUIPO || ob.idEquipo;
+        return String(eqId).trim() === String(idEq).trim();
+      });
+      if (matches.length === 0) return null;
+      matches.sort(function(a, b) {
+        var fa = parsearFechaLocal(a["FECHA VENCIMIENTO"] || a["FECHA_VENCIMIENTO"] || "");
+        var fb = parsearFechaLocal(b["FECHA VENCIMIENTO"] || b["FECHA_VENCIMIENTO"] || "");
+        return (fb ? fb.getTime() : 0) - (fa ? fa.getTime() : 0);
+      });
+      return matches[0];
+    }
+
+    function renderizarResumenFlota(equipos, inspecciones, obleas) {
+      var panel = document.getElementById("resumenFlotaPanel");
+      if (!panel) return;
+
+      var totalEq = (equipos || []).length;
+      var vigentes = 0;
+      var alertas = 0;
+
+      (equipos || []).forEach(function(eq) {
+        var idEq = eq.ID_EQUIPO || eq["ID EQUIPO"] || eq.idEquipo || "";
+        var ob = obtenerObleaMasReciente(idEq, obleas);
+        var info = evaluarEstadoOblea(ob);
+        if (info.estado === "VIGENTE") vigentes++;
+        if (info.estado === "VENCIDA" || info.estado === "POR_VENCER") alertas++;
+      });
+
+      var ultimaFecha = "-";
+      if (inspecciones && inspecciones.length > 0) {
+        ultimaFecha = inspecciones[inspecciones.length - 1]["FECHA_INSPECCION"] || inspecciones[inspecciones.length - 1]["FECHA INSPECCION"] || "-";
+      }
+
+      panel.innerHTML = `
+        <div class="col-6 col-md-3">
+          <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <div class="kpi-label">Equipos Registrados</div>
+                <div class="kpi-value">${totalEq}</div>
+              </div>
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 34px; height: 34px; background: #eff6ff; color: #0b3b6f;">
+                <i class="fa-solid fa-layer-group"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="kpi-card" style="border-left-color: #198754;">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <div class="kpi-label">Obleas Vigentes</div>
+                <div class="kpi-value text-success">${vigentes}</div>
+              </div>
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 34px; height: 34px; background: #ecfdf5; color: #198754;">
+                <i class="fa-solid fa-circle-check"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="kpi-card" style="border-left-color: ${alertas > 0 ? '#dc3545' : '#64748b'};">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <div class="kpi-label">Por Vencer / Vencidas</div>
+                <div class="kpi-value ${alertas > 0 ? 'text-danger' : 'text-secondary'}">${alertas}</div>
+              </div>
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 34px; height: 34px; background: ${alertas > 0 ? '#fef2f2' : '#f1f5f9'}; color: ${alertas > 0 ? '#dc3545' : '#64748b'};">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="kpi-card" style="border-left-color: #032463;">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <div class="kpi-label">Última Inspección</div>
+                <div class="kpi-value" style="font-size: 16px; padding-top: 4px;">${escaparHTML(ultimaFecha)}</div>
+              </div>
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 34px; height: 34px; background: #eff6ff; color: #032463;">
+                <i class="fa-regular fa-calendar-check"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizarDashboard(data) {
+      document.getElementById("loginView").classList.remove("active-view");
+      document.getElementById("dashboardView").classList.add("active-view");
+
+      document.getElementById("lblMembresia").innerText = data.membresia || "SMI ESSENTIAL";
+
+      document.getElementById("lblNombreEmpresa").innerText = data.datosCliente.CLIENTE || "Portal de Inspección";
+      document.getElementById("cliId").innerText = data.datosCliente.ID_CLIENTE || "N/A";
+      document.getElementById("cliNombre").innerText = data.datosCliente.CLIENTE || "N/A";
+      document.getElementById("cliDireccion").innerText = data.datosCliente.DIRECCIÓN || data.datosCliente.DIRECCION || "N/A";
+      document.getElementById("cliContacto").innerText = data.datosCliente.CONTACTO || "N/A";
+      document.getElementById("cliTelefono").innerText = data.datosCliente.TELEFONO || "N/A";
+      document.getElementById("cliEmail").innerText = data.datosCliente.EMAIL || "N/A";
+
+      renderizarResumenFlota(data.equipos, data.inspecciones, data.obleas);
+      renderizarEquiposAgrupados(data.equipos, data.inspecciones, data.obleas);
+      renderizarMantenimientos(data.mantenimientos, data.equipos);
+      renderizarReparaciones(data.reparaciones, data.equipos);
+      evaluarPermisosMembresia(data.membresia);
+
+      const linkDrive = data.datosCliente.LINK_DRIVE || data.datosCliente["LINK DRIVE"] || data.datosCliente.LINK || data.datosCliente.DRIVE || "";
+      const btnDrive = document.getElementById("btnDrive");
+      if (btnDrive) {
+        if (linkDrive && linkDrive !== "N/A" && linkDrive !== "-") {
+          btnDrive.href = linkDrive;
+          btnDrive.classList.remove("d-none");
+        } else {
+          btnDrive.classList.add("d-none");
+        }
+      }
+    }
+
+    function renderizarEquiposAgrupados(datosEquipos, datosInspecciones, datosObleas) {
+      const contenedor = document.getElementById("acordeonEquipos");
+      if (!contenedor) return;
+
+      if (!datosEquipos || datosEquipos.length === 0) {
+        contenedor.innerHTML = `
+          <div class="sisco-module-placeholder text-center">
+            <i class="fa-solid fa-box-open fa-2x mb-2" style="color: #0b3b6f;"></i>
+            <p class="text-muted mb-0">No hay equipos registrados para este cliente.</p>
+          </div>`;
+        return;
+      }
+
+      let htmlAcordeon = "";
+
+      datosEquipos.forEach((equipo, index) => {
+        const idEq = equipo.ID_EQUIPO || equipo["ID EQUIPO"] || equipo.idEquipo || "";
+        const nomEquipo = equipo.EQUIPO || equipo.equipo || "-";
+        const ubicacion = equipo.UBICACIÓN || equipo.UBICACION || equipo.ubicacion || "-";
+        const capacidad = equipo.CAPACIDAD || equipo.capacidad || "-";
+        const obsEquipo = equipo["OBSERVACIÓNES"] || equipo.OBSERVACIONES || equipo.observaciones || "-";
+
+        const inspeccionesDelEquipo = (datosInspecciones || []).filter(insp => {
+          const eqId = insp["ID EQUIPO"] || insp.ID_EQUIPO || insp.idEquipo;
+          return String(eqId).trim() === String(idEq).trim();
+        });
+
+        const obleaDelEquipo = obtenerObleaMasReciente(idEq, datosObleas);
+        const estadoOblea = evaluarEstadoOblea(obleaDelEquipo);
+
+        const tituloAcordeon = `${escaparHTML(nomEquipo)} · ${escaparHTML(capacidad)} · ${escaparHTML(ubicacion)}`;
+        const controlId = `collapseEquipo${index}`;
+        const headerId = `headingEquipo${index}`;
+
+        let htmlOblea = `
+          <div class="p-3 border rounded-3 bg-white shadow-sm text-end" style="min-width: 210px;">
+            <span class="badge ${estadoOblea.badgeClass} rounded-pill mb-1">${estadoOblea.label}</span><br>
+            <small class="text-muted">Sin Oblea Registrada</small>
+          </div>`;
+
+        if (obleaDelEquipo) {
+          const numOblea = obleaDelEquipo["OBLEA N°"] || obleaDelEquipo.obleaNumero || "-";
+          const vencimiento = obleaDelEquipo["FECHA VENCIMIENTO"] || obleaDelEquipo.fechaVencimiento || "-";
+          htmlOblea = `
+            <div class="p-3 border rounded-3 bg-white shadow-sm text-end" style="min-width: 210px;">
+              <span class="badge ${estadoOblea.badgeClass} rounded-pill mb-2">${estadoOblea.label}</span><br>
+              <strong style="color: #0b3b6f;"><i class="fa-solid fa-certificate me-1 text-success"></i>OBLEA N° ${escaparHTML(numOblea)}</strong><br>
+              <small class="text-muted">Vencimiento: <strong class="text-dark">${escaparHTML(vencimiento)}</strong></small>
+            </div>
+          `;
+        }
+
+        let htmlInspecciones = `<p class="text-muted mb-0 small">No hay inspecciones registradas.</p>`;
+        if (inspeccionesDelEquipo.length > 0) {
+          htmlInspecciones = `
+            <div class="table-responsive mt-2 rounded-3 border bg-white">
+              <table class="table table-sm table-hover align-middle mb-0 text-center" style="font-size: 12px;">
+                <thead style="background-color: #f1f5f9; color: #0b3b6f;">
+                  <tr>
+                    <th>ID Insp.</th>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Resultado</th>
+                    <th>Próxima Insp.</th>
+                    <th style="text-align: left;">Observaciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${inspeccionesDelEquipo.map(insp => {
+                    const idInsp = insp["ID-INSP."] || insp["ID INSPECCION"] || insp.idInspeccion || "-";
+                    const fecha = insp["FECHA_INSPECCION"] || insp["FECHA INSPECCION"] || insp.fechaInsp || "-";
+                    const tipo = insp["TIPO_INSPECCION"] || insp["TIPO INSPECCION"] || insp.tipoInspeccion || "-";
+                    const res = insp["RESULTADO"] || insp.resultado || "";
+                    const prox = insp["FECHA_PROXIMA"] || insp["FECHA PROXIMA"] || insp.proximaInspeccion || "-";
+                    const obsInsp = insp["OBSERVACIÓNES"] || insp.OBSERVACIONES || insp.observaciones || "-";
+
+                    const isApto = String(res).toUpperCase().includes("APTO") && !String(res).toUpperCase().includes("NO APTO");
+
+                    return `
+                      <tr>
+                        <td class="fw-bold text-muted">${escaparHTML(idInsp)}</td>
+                        <td>${escaparHTML(fecha)}</td>
+                        <td>${escaparHTML(tipo)}</td>
+                        <td><span class="badge rounded-pill ${isApto ? "bg-success" : "bg-danger"}">${escaparHTML(res)}</span></td>
+                        <td>${escaparHTML(prox)}</td>
+                        <td style="text-align: left;">${escaparHTML(obsInsp)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        var textoBusqueda = (idEq + " " + nomEquipo + " " + ubicacion + " " + capacidad + " " + obsEquipo).toLowerCase().replace(/"/g, "&quot;");
+        var eqEscapado = String(nomEquipo).replace(/'/g, "\\'");
+        var idEqEscapado = String(idEq).replace(/'/g, "\\'");
+
+        htmlAcordeon += `
+          <div class="accordion-item border shadow-sm mb-3 rounded-3 overflow-hidden equipo-acordeon-item" style="border-color: #e2e8f0 !important;" data-texto="${textoBusqueda}" data-oblea-estado="${estadoOblea.estado}">
+            <h2 class="accordion-header" id="${headerId}">
+              <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#${controlId}" aria-expanded="false" aria-controls="${controlId}" style="background-color: #ffffff; color: #0b3b6f;">
+                <div class="d-flex align-items-center justify-content-between w-100 pe-3 gap-2">
+                  <span><i class="fa-solid fa-gears me-2"></i>${tituloAcordeon}</span>
+                  <span class="badge ${estadoOblea.badgeClass} rounded-pill" style="min-width: 88px; text-align: center; font-size: 11px; padding: 6px 10px;">${estadoOblea.label}</span>
+                </div>
+              </button>
+            </h2>
+            <div id="${controlId}" class="accordion-collapse collapse" aria-labelledby="${headerId}" data-bs-parent="#acordeonEquipos">
+              <div class="accordion-body pt-3 pb-3" style="background-color: #f8fafc; border-top: 1px solid #e2e8f0;">
+                <div class="row g-3 mb-3">
+                  <div class="col-md-7">
+                    <div class="p-3 bg-white rounded-3 border h-100" style="border-color: #eef2f6 !important;">
+                      <p class="mb-1" style="font-size: 13px;"><span class="text-muted">ID Equipo:</span> <strong>${escaparHTML(idEq)}</strong></p>
+                      <p class="mb-1" style="font-size: 13px;"><span class="text-muted">Equipo:</span> <strong>${escaparHTML(nomEquipo)}</strong></p>
+                      <p class="mb-1" style="font-size: 13px;"><span class="text-muted">Ubicación:</span> <strong>${escaparHTML(ubicacion)}</strong></p>
+                      <p class="mb-1" style="font-size: 13px;"><span class="text-muted">Capacidad:</span> <strong>${escaparHTML(capacidad)}</strong></p>
+                      <p class="mb-0" style="font-size: 13px;"><span class="text-muted">Observaciones del Equipo:</span> <strong>${escaparHTML(obsEquipo)}</strong></p>
+                      <div class="d-flex flex-wrap gap-2 mt-3 accion-cliente-btn">
+                        <button type="button" onclick="abrirModalInteraccionEquipo('solicitar_inspeccion', '${idEqEscapado}', '${eqEscapado}')" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                          <i class="fa-solid fa-calendar-check me-1"></i>Solicitar Inspección / Oblea
+                        </button>
+                        <button type="button" onclick="abrirModalInteraccionEquipo('reportar_falla', '${idEqEscapado}', '${eqEscapado}')" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
+                          <i class="fa-solid fa-triangle-exclamation me-1"></i>Reportar Falla / Req.
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-5 d-flex align-items-center justify-content-md-end">
+                    ${htmlOblea}
+                  </div>
+                </div>
+                <h6 class="fw-bold mb-2" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #0b3b6f;">
+                  <i class="fa-regular fa-folder-open me-1"></i>Historial de Inspecciones
+                </h6>
+                ${htmlInspecciones}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      contenedor.innerHTML = htmlAcordeon;
+    }
+
+    function filtrarAcordeonEquipos() {
+      var inputEl = document.getElementById("filtroEquiposInput");
+      var selectEl = document.getElementById("filtroObleaSelect");
+      var texto = inputEl ? inputEl.value.toLowerCase().trim() : "";
+      var estadoOblea = selectEl ? selectEl.value : "TODOS";
+
+      document.querySelectorAll(".equipo-acordeon-item").forEach(function(item) {
+        var rowTexto = (item.getAttribute("data-texto") || "").toLowerCase();
+        var rowEstado = item.getAttribute("data-oblea-estado") || "";
+        var okTexto = !texto || rowTexto.indexOf(texto) !== -1;
+        var okEstado = (estadoOblea === "TODOS") || (rowEstado === estadoOblea);
+        item.style.display = (okTexto && okEstado) ? "" : "none";
+      });
+    }
+
+    function alternarAcordeones(expandir) {
+      document.querySelectorAll("#acordeonEquipos .accordion-collapse").forEach(function(el) {
+        if (el.closest(".equipo-acordeon-item").style.display === "none") return;
+        var instance = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+        if (expandir) instance.show();
+        else instance.hide();
+      });
+    }
+
+    function exportarFlotaCSV() {
+      var equipos = (window.sesionClienteActual && window.sesionClienteActual.equipos) || [];
+      var obleas = (window.sesionClienteActual && window.sesionClienteActual.obleas) || [];
+      if (equipos.length === 0) {
+        Swal.fire("Sin datos", "No hay equipos para exportar.", "info");
+        return;
+      }
+
+      var filas = [["ID_EQUIPO", "EQUIPO", "CAPACIDAD", "UBICACION", "OBLEA_NRO", "VENCIMIENTO_OBLEA", "ESTADO_OBLEA"]];
+      equipos.forEach(function(eq) {
+        var idEq = eq.ID_EQUIPO || eq["ID EQUIPO"] || eq.idEquipo || "";
+        var nom = eq.EQUIPO || eq.equipo || "";
+        var cap = eq.CAPACIDAD || eq.capacidad || "";
+        var ubi = eq.UBICACIÓN || eq.UBICACION || eq.ubicacion || "";
+        var ob = obtenerObleaMasReciente(idEq, obleas);
+        var nroOb = ob ? (ob["OBLEA N°"] || ob.obleaNumero || "") : "";
+        var vencOb = ob ? (ob["FECHA VENCIMIENTO"] || ob.fechaVencimiento || "") : "";
+        var estOb = evaluarEstadoOblea(ob).label;
+        filas.push([idEq, nom, cap, ubi, nroOb, vencOb, estOb]);
+      });
+
+      var csvContent = filas.map(function(r) {
+        return r.map(function(c) { return '"' + String(c || "").replace(/"/g, '""') + '"'; }).join(";");
+      }).join("\n");
+
+      var blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "flota_" + (window.sesionClienteActual.idCliente || "cliente") + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function abrirModalInteraccionEquipo(accion, idEquipo, nombreEquipo) {
+      document.getElementById("interaccionAccion").value = accion;
+      document.getElementById("interaccionIdEquipo").value = idEquipo;
+      document.getElementById("interaccionNombreEquipo").value = nombreEquipo;
+      document.getElementById("interaccionEquipoLabel").value = idEquipo + " - " + nombreEquipo;
+      document.getElementById("interaccionUrgencia").value = "Normal";
+      document.getElementById("interaccionFecha").value = "";
+      document.getElementById("interaccionDetalle").value = "";
+      document.getElementById("tituloModalInteraccion").innerText =
+        accion === "solicitar_inspeccion"
+          ? "Solicitar Inspección / Renovación de Oblea"
+          : "Reportar Falla / Requerimiento Técnico";
+
+      var modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("modalInteraccionCliente"));
+      modal.show();
+    }
+
+    function enviarInteraccionCliente() {
+      var accion = document.getElementById("interaccionAccion").value;
+      var idEquipo = document.getElementById("interaccionIdEquipo").value;
+      var nombreEquipo = document.getElementById("interaccionNombreEquipo").value;
+      var urgencia = document.getElementById("interaccionUrgencia").value;
+      var fechaSugerida = document.getElementById("interaccionFecha").value;
+      var detalle = document.getElementById("interaccionDetalle").value.trim();
+
+      if (!detalle) {
+        Swal.fire("Campo requerido", "Por favor ingresá un detalle antes de enviar.", "warning");
+        return;
+      }
+
+      var btn = document.getElementById("btnEnviarInteraccion");
+      btn.disabled = true;
+      btn.innerText = "Enviando...";
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: accion,
+          usuario: window.sesionClienteActual.usuario,
+          idCliente: window.sesionClienteActual.idCliente,
+          cliente: window.sesionClienteActual.cliente,
+          membresia: window.sesionClienteActual.membresia,
+          idEquipo: idEquipo,
+          equipo: nombreEquipo,
+          urgencia: urgencia,
+          fechaSugerida: fechaSugerida,
+          detalle: detalle
+        })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(resp) {
+        btn.disabled = false;
+        btn.innerText = "Enviar Solicitud";
+        if (resp.success) {
+          var modalEl = document.getElementById("modalInteraccionCliente");
+          var modalInstance = bootstrap.Modal.getInstance(modalEl);
+          if (modalInstance) modalInstance.hide();
+          Swal.fire("Enviado", resp.message, "success");
+        } else {
+          Swal.fire("Error", resp.message || "No se pudo enviar la solicitud.", "error");
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.innerText = "Enviar Solicitud";
+        Swal.fire("Error de conexión", err.message, "error");
+      });
+    }
+
+    function solicitarCambioPlan(nombrePlanDestino) {
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "solicitar_plan",
+          usuario: window.sesionClienteActual.usuario,
+          idCliente: window.sesionClienteActual.idCliente,
+          cliente: window.sesionClienteActual.cliente,
+          membresia: window.sesionClienteActual.membresia,
+          planSolicitado: nombrePlanDestino,
+          detalle: "Solicitud de cambio desde plan " + (window.sesionClienteActual.membresia || membresiaUsuario) + " hacia " + nombrePlanDestino
+        })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(resp) {
+        if (resp.success) {
+          cerrarModalPlanes();
+          Swal.fire("Solicitud enviada", resp.message, "success");
+        } else {
+          Swal.fire("Atención", resp.message || "No se pudo procesar la solicitud.", "warning");
+        }
+      })
+      .catch(function(err) {
+        Swal.fire("Error de conexión", err.message, "error");
+      });
+    }
+
+    function renderizarMantenimientos(mantenimientos, equipos) {
+      const contenedor = document.getElementById("vistaMantenimientos");
+      if (!contenedor) return;
+
+      if (!mantenimientos || mantenimientos.length === 0) {
+        contenedor.innerHTML = `
+          <div class="sisco-module-placeholder text-center">
+            <i class="fa-solid fa-screwdriver-wrench fa-2x mb-2" style="color: #0b3b6f;"></i>
+            <p class="text-muted mb-0">No hay registros de mantenimientos para sus equipos.</p>
+          </div>`;
+        return;
+      }
+
+      let html = `
+        <div class="sisco-module-placeholder mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+            <h5 class="fw-bold m-0 sisco-section-heading">
+              <i class="fa-solid fa-screwdriver-wrench me-2"></i>Registro de Mantenimientos
+            </h5>
+          </div>
+          <div class="table-responsive rounded-3 border">
+            <table class="table table-hover align-middle mb-0 text-center" style="font-size: 13px;">
+              <thead style="background-color: #f1f5f9; color: #0b3b6f;">
+                <tr>
+                  <th>ID Mant.</th>
+                  <th>ID Equipo</th>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th style="text-align: left;">Descripción</th>
+                  <th>Estado</th>
+                  <th>Técnico</th>
+                  <th style="text-align: left;">Observaciones</th>
+                </tr>
+              </thead>
+              <tbody>`;
+
+      mantenimientos.forEach(m => {
+        const id = m["ID MANTENIMIENTO"] || m["ID_MANTENIMIENTO"] || "-";
+        const eq = m["ID EQUIPO"] || m["ID_EQUIPO"] || "-";
+        const fecha = m["FECHA"] || "-";
+        const tipo = m["TIPO MANTENIMIENTO"] || m["TIPO_MANTENIMIENTO"] || "-";
+        const desc = m["DESCRIPCION"] || m["DESCRIPCIÓN"] || "-";
+        const estado = m["ESTADO"] || "PENDIENTE";
+        const tec = m["TECNICO"] || m["TÉCNICO"] || "-";
+        const obs = m["OBSERVACIONES"] || m["OBSERVACIÓNES"] || "-";
+
+        const esRealizado = String(estado).toUpperCase().includes("COMPLETADO") || String(estado).toUpperCase().includes("REALIZADO");
+        const badgeClass = esRealizado ? "bg-success" : "bg-warning text-dark";
+
+        html += `
+          <tr>
+            <td class="fw-bold text-muted">${escaparHTML(id)}</td>
+            <td><span class="badge rounded-pill bg-light text-dark border px-2 py-1">${escaparHTML(eq)}</span></td>
+            <td>${escaparHTML(fecha)}</td>
+            <td>${escaparHTML(tipo)}</td>
+            <td style="text-align: left;">${escaparHTML(desc)}</td>
+            <td><span class="badge rounded-pill ${badgeClass}">${escaparHTML(estado)}</span></td>
+            <td>${escaparHTML(tec)}</td>
+            <td style="text-align: left;">${escaparHTML(obs)}</td>
+          </tr>`;
+      });
+
+      html += `</tbody></table></div></div>`;
+      contenedor.innerHTML = html;
+    }
+
+    function renderizarReparaciones(reparaciones, equipos) {
+      window.datosEquiposGlobal = equipos || [];
+
+      const contenedor = document.getElementById("vistaReparaciones");
+      if (!contenedor) return;
+
+      if (!reparaciones || reparaciones.length === 0) {
+        contenedor.innerHTML = `
+          <div class="sisco-module-placeholder text-center">
+            <i class="fa-solid fa-wrench fa-2x mb-2" style="color: #0b3b6f;"></i>
+            <p class="text-muted mb-0">No hay registros de reparaciones para sus equipos.</p>
+          </div>`;
+        return;
+      }
+
+      let html = `
+        <div class="sisco-module-placeholder mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+            <h5 class="fw-bold m-0 sisco-section-heading">
+              <i class="fa-solid fa-wrench me-2"></i>Registro de Reparaciones
+            </h5>
+          </div>
+          <div class="table-responsive rounded-3 border">
+            <table class="table table-hover align-middle mb-0 text-center" style="font-size: 13px;">
+              <thead style="background-color: #f1f5f9; color: #0b3b6f;">
+                <tr>
+                  <th>ID Rep.</th>
+                  <th>ID Equipo</th>
+                  <th>Nombre Equipo</th>
+                  <th>Fecha Inicio</th>
+                  <th>Tipo</th>
+                  <th style="text-align: left;">Descripción</th>
+                  <th style="text-align: left;">Trabajo Realizado</th>
+                  <th>Técnico</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>`;
+
+      reparaciones.forEach(r => {
+        const id = r["ID REPARACION"] || r["ID_REPARACION"] || r["ID REP."] || "-";
+        const eq = r["ID EQUIPO"] || r["ID_EQUIPO"] || "-";
+        const nombreEq = r["NOMBRE EQUIPO"] || r["NOMBRE_EQUIPO"] || "-";
+        const inicio = r["FECHA INICIO"] || r["FECHA_INICIO"] || "-";
+        const tipo = r["TIPO"] || "-";
+        const desc = r["DESCRIPCION"] || r["DESCRIPCIÓN"] || "-";
+        const trabajo = r["TRABAJO REALIZADO"] || r["TRABAJO_REALIZADO"] || "-";
+        const tec = r["TECNICO"] || r["TÉCNICO"] || "-";
+        const estado = r["ESTADO"] || "EN PROCESO";
+
+        const esFinalizado = String(estado).toUpperCase().includes("COMPLETADO") || String(estado).toUpperCase().includes("RESUELTO") || String(estado).toUpperCase().includes("FINALIZADO");
+        const badgeClass = esFinalizado ? "bg-success" : "bg-info text-dark";
+        const eqEscapado = String(eq).replace(/'/g, "\\'");
+
+        html += `
+          <tr>
+            <td class="fw-bold text-muted">${escaparHTML(id)}</td>
+            <td>
+              <button type="button"
+                class="btn btn-sm rounded-pill px-2 py-1 fw-semibold"
+                style="font-size: 11px; background-color: #eff6ff; color: #0b3b6f; border: 1px solid #bfdbfe;"
+                onclick="verDetalleEquipo('${eqEscapado}')"
+                title="Hacé clic para ver la ficha del equipo">
+                <i class="fa-solid fa-circle-info me-1"></i>${escaparHTML(eq)}
+              </button>
+            </td>
+            <td class="fw-semibold">${escaparHTML(nombreEq)}</td>
+            <td>${escaparHTML(inicio)}</td>
+            <td>${escaparHTML(tipo)}</td>
+            <td style="text-align: left;">${escaparHTML(desc)}</td>
+            <td style="text-align: left;">${escaparHTML(trabajo)}</td>
+            <td>${escaparHTML(tec)}</td>
+            <td><span class="badge rounded-pill ${badgeClass}">${escaparHTML(estado)}</span></td>
+          </tr>`;
+      });
+
+      html += `</tbody></table></div></div>`;
+      contenedor.innerHTML = html;
+    }
+
+    let membresiaUsuario = "SMI ESSENTIAL";
+
+    function evaluarPermisosMembresia(plan) {
+      membresiaUsuario = String(plan || "").toUpperCase().trim();
+
+      const tabMant = document.getElementById("tabMantenimientos");
+      const tabRep = document.getElementById("tabReparaciones");
+
+      tabMant.classList.remove("bloqueado");
+      tabRep.classList.remove("bloqueado");
+      tabMant.innerHTML = `<i class="fa-solid fa-screwdriver-wrench me-2"></i>Mantenimientos`;
+      tabRep.innerHTML = `<i class="fa-solid fa-wrench me-2"></i>Reparaciones`;
+
+      if (membresiaUsuario === "SMI ESSENTIAL") {
+        tabMant.classList.add("bloqueado");
+        tabRep.classList.add("bloqueado");
+        tabMant.innerHTML = `<i class="fa-solid fa-lock me-2"></i>Mantenimientos`;
+        tabRep.innerHTML = `<i class="fa-solid fa-lock me-2"></i>Reparaciones`;
+      } else if (membresiaUsuario === "SMI PRO") {
+        tabRep.classList.add("bloqueado");
+        tabRep.innerHTML = `<i class="fa-solid fa-lock me-2"></i>Reparaciones`;
+      }
+    }
+function cambiarPestana(pestana) {
+      if (pestana === "mantenimientos" && membresiaUsuario === "SMI ESSENTIAL") {
+        Swal.fire({
+          title: "Módulo No Incluido",
+          text: "Tu plan actual (SMI ESSENTIAL) no incluye acceso a Mantenimientos Preventivos.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#0b3b6f",
+          cancelButtonColor: "#64748b",
+          confirmButtonText: '<i class="fa-solid fa-crown me-1"></i>Ver Planes Disponibles',
+          cancelButtonText: "Cerrar",
+          customClass: {
+            confirmButton: "rounded-pill px-4 fw-semibold",
+            cancelButton: "rounded-pill px-4 fw-semibold"
+          }
+        }).then((result) => {
+          if (result.isConfirmed) {
+            abrirModalPlanes();
+          }
+        });
+        return;
+      }
+
+      if (pestana === "reparaciones" && (membresiaUsuario === "SMI ESSENTIAL" || membresiaUsuario === "SMI PRO")) {
+        Swal.fire({
+          title: "Acceso Restringido",
+          text: "El módulo de Reparaciones requiere una membresía SMI INDUSTRIAL o superior.",
+          icon: "lock",
+          showCancelButton: true,
+          confirmButtonColor: "#0b3b6f",
+          cancelButtonColor: "#64748b",
+          confirmButtonText: '<i class="fa-solid fa-crown me-1"></i>Ver Planes Disponibles',
+          cancelButtonText: "Cerrar",
+          customClass: {
+            confirmButton: "rounded-pill px-4 fw-semibold",
+            cancelButton: "rounded-pill px-4 fw-semibold"
+          }
+        }).then((result) => {
+          if (result.isConfirmed) {
+            abrirModalPlanes();
+          }
+        });
+        return;
+      }
+
+      document.querySelectorAll(".nav-tab-custom").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".pestana-contenido").forEach(div => div.classList.add("d-none"));
+
+      if (pestana === "equipos") {
+        document.getElementById("tabEquipos").classList.add("active");
+        document.getElementById("vistaEquipos").classList.remove("d-none");
+      } else if (pestana === "mantenimientos") {
+        document.getElementById("tabMantenimientos").classList.add("active");
+        document.getElementById("vistaMantenimientos").classList.remove("d-none");
+      } else if (pestana === "reparaciones") {
+        document.getElementById("tabReparaciones").classList.add("active");
+        document.getElementById("vistaReparaciones").classList.remove("d-none");
+      }
+    }
+
+    function logout() {
+      document.getElementById("txtUsuario").value = "";
+      document.getElementById("txtPassword").value = "";
+      window.sesionClienteActual = {
+        usuario: "",
+        idCliente: "",
+        cliente: "",
+        membresia: "SMI ESSENTIAL",
+        equipos: [],
+        inspecciones: [],
+        obleas: []
+      };
+      document.getElementById("dashboardView").classList.remove("active-view");
+      document.getElementById("loginView").classList.add("active-view");
+    }
+
+    /* ==========================================================
+       LÓGICA DEL CARRUSEL Y MODAL DE PLANES SISCO / SMI
+       ========================================================== */
+    const planesData = [
+      {
+        nombre: "SMI ESSENTIAL",
+        colorBadge: "bg-dark",
+        descripcion: "Acceso básico para control de equipos e historial de inspecciones.",
+        caracteristicas: [
+          "Vista de Equipos e Historial completo",
+          "Consulta de Obleas y Vencimientos",
+          "Acceso a Documentación en Google Drive",
+          "Soporte estándar vía Email",
+          "5% OFF en Inspecciones y Certificaciones",
+          "10% OFF en SMI Academy"
+        ],
+        recomendado: false
+      },
+      {
+        nombre: "SMI PRO",
+        colorBadge: "bg-dark",
+        descripcion: "Ideal para empresas que requieren control activo de mantenimientos.",
+        caracteristicas: [
+          "Todo lo incluido en SMI ESSENTIAL",
+          "Módulo de Mantenimientos Preventivos",
+          "Alertas de Vencimiento Automatizadas",
+          "Soporte Prioritario vía WhatsApp",
+          "8% OFF en Inspecciones y Certificaciones",
+          "10% OFF en Mantenimientos",
+          "15% OFF en SMI Academy"
+        ],
+        recomendado: true
+      },
+      {
+        nombre: "SMI INDUSTRIAL",
+        colorBadge: "bg-dark",
+        descripcion: "Solución completa para control total de inspecciones y reparaciones.",
+        caracteristicas: [
+          "Todo lo incluido en SMI PRO",
+          "Módulo Completo de Reparaciones",
+          "Gestión de Repuestos",
+          "Soporte Técnico Dedicado 24/7",
+          "12% OFF en Inspecciones y Certificaciones",
+          "15% OFF en Mantenimientos",
+          "15% OFF en Reparaciones",
+          "30% OFF en SMI Academy"
+        ],
+        recomendado: false
+      },
+      {
+        nombre: "SMI PARTNER",
+        colorBadge: "bg-dark",
+        descripcion: "Socio comercial EXCLUSIVO de SMI Argentina.",
+        caracteristicas: [
+          "Todo lo incluido en SMI INDUSTRIAL",
+          "Módulo Completo de Reparaciones",
+          "Gestión de Repuestos",
+          "Soporte Técnico Dedicado 24/7",
+          "15% OFF en Inspecciones y Certificaciones",
+          "20% OFF en Mantenimientos",
+          "20% OFF en Reparaciones",
+          "40% OFF en SMI Academy"
+        ],
+        recomendado: false
+      }
+    ];
+
+    let currentPlanIndex = 0;
+
+    function renderPlanCard() {
+      const cardContainer = document.getElementById("planCard");
+      const dotsContainer = document.getElementById("dotsContainer");
+      if (!cardContainer || !dotsContainer) return;
+
+      const plan = planesData[currentPlanIndex];
+      const esPlanActual = (plan.nombre === membresiaUsuario);
+      var planEscapado = String(plan.nombre).replace(/'/g, "\\'");
+
+      cardContainer.innerHTML = `
+        <span class="plan-badge ${plan.colorBadge} text-white">
+          ${plan.recomendado ? '<i class="fa-solid fa-star me-1"></i>RECOMENDADO' : "PLAN SISCO · SMI"}
+        </span>
+        <h3 class="fw-bold mb-2" style="color: #0b3b6f;">${escaparHTML(plan.nombre)}</h3>
+        <p class="text-muted small mb-3">${escaparHTML(plan.descripcion)}</p>
+        <ul class="list-unstyled text-start mx-auto mb-4" style="max-width: 360px; font-size: 13px;">
+          ${plan.caracteristicas.map(item => `
+            <li class="mb-2 d-flex align-items-start">
+              <i class="fa-solid fa-circle-check text-success me-2 mt-1"></i>
+              <span>${escaparHTML(item)}</span>
+            </li>
+          `).join("")}
+        </ul>
+        <button
+          type="button"
+          ${esPlanActual ? "disabled" : 'onclick="solicitarCambioPlan(\'' + planEscapado + '\')"'}
+          class="btn btn-sm rounded-pill px-4 py-2 ${esPlanActual ? "btn-outline-secondary disabled" : "sisco-btn-primary"}"
+        >
+          ${esPlanActual ? '<i class="fa-solid fa-check me-1"></i>Plan Actual Activado' : '<i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Solicitar Cambio de Plan'}
+        </button>
+      `;
+
+      dotsContainer.innerHTML = planesData.map((_, i) => `
+        <div class="dot ${i === currentPlanIndex ? "active" : ""}" onclick="goToPlan(${i})"></div>
+      `).join("");
+    }
+
+    function changePlan(direction) {
+      currentPlanIndex = (currentPlanIndex + direction + planesData.length) % planesData.length;
+      renderPlanCard();
+    }
+
+    function goToPlan(index) {
+      currentPlanIndex = index;
+      renderPlanCard();
+    }
+
+    function abrirModalPlanes() {
+      const modal = document.getElementById("modalPlanes");
+      if (modal) {
+        renderPlanCard();
+        modal.classList.add("active");
+      }
+    }
+
+    function cerrarModalPlanes() {
+      const modal = document.getElementById("modalPlanes");
+      if (modal) {
+        modal.classList.remove("active");
+      }
+    }
+
+    function cerrarModalPlanesAfuera(event) {
+      if (event.target.id === "modalPlanes") {
+        cerrarModalPlanes();
+      }
+    }
+
+    precargarImagenes();
+    iniciarSlideshow();
+
+    function verDetalleEquipo(idEquipo) {
+      if (!window.datosEquiposGlobal || window.datosEquiposGlobal.length === 0) {
+        Swal.fire("Sin datos", "No hay información de equipos cargada en el sistema.", "info");
+        return;
+      }
+
+      const equipo = window.datosEquiposGlobal.find(e => {
+        const id = e["ID EQUIPO"] || e["ID_EQUIPO"] || e["ID"] || e["ID_EQUIPOS"];
+        return String(id).trim().toUpperCase() === String(idEquipo).trim().toUpperCase();
+      });
+
+      if (!equipo) {
+        Swal.fire("No encontrado", "No se encontraron los datos para el equipo: " + idEquipo, "warning");
+        return;
+      }
+
+      let detallesHTML = `<div class="row g-3">`;
+
+      for (let campo in equipo) {
+        let valor = equipo[campo];
+        if (valor !== "" && valor !== null && valor !== undefined) {
+          detallesHTML += `
+            <div class="col-md-6">
+              <div class="p-3 border rounded-3" style="background-color: #f8fafc; border-color: #eef2f6 !important;">
+                <small class="d-block text-uppercase fw-bold mb-1" style="font-size: 10px; letter-spacing: 0.07em; color: #64748b;">${escaparHTML(campo)}</small>
+                <span class="fw-semibold" style="font-size: 13px; color: #0f172a;">${escaparHTML(valor)}</span>
+              </div>
+            </div>`;
+        }
+      }
+
+      detallesHTML += `</div>`;
+
+      mostrarModalEquipo(idEquipo, detallesHTML);
+    }
+
+    function mostrarModalEquipo(idEquipo, contenidoHTML) {
+      var tituloEl = document.getElementById("tituloModalDetalleEquipo");
+      var cuerpoEl = document.getElementById("cuerpoModalDetalleEquipo");
+      if (!tituloEl || !cuerpoEl) return;
+
+      tituloEl.innerHTML = `<i class="fa-solid fa-truck-ramp-box me-2"></i>Ficha Técnica · Equipo ${escaparHTML(idEquipo)}`;
+      cuerpoEl.innerHTML = contenidoHTML;
+
+      const bsModal = bootstrap.Modal.getOrCreateInstance(document.getElementById("modalDetalleEquipo"));
+      bsModal.show();
+    }
+  </script>
+</body>
+</html>

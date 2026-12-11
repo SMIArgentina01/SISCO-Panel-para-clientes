@@ -20,7 +20,6 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <style>
-    /* Estilos Generales Modernos y Profesionales */
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background-color: #F0F1FF;
@@ -37,12 +36,10 @@
       box-sizing: border-box;
     }
 
-    /* Secciones de Pantalla */
     .view-section {
       display: none;
     }
 
-    /* Vista de login: Contenedor de pantalla dividida al 100% */
     #loginView.active-view {
       display: flex;
       position: fixed;
@@ -64,7 +61,6 @@
       display: block;
     }
 
-    /* Panel Izquierdo: Fotos Dinámicas + Texto Inferior */
     .login-photo-panel {
       position: relative;
       width: 55%;
@@ -132,7 +128,6 @@
       color: #e2e8f0;
     }
 
-    /* Panel Derecho: Logo Arriba + Formulario */
     .login-form-panel {
       position: relative;
       width: 45%;
@@ -348,33 +343,6 @@
       }
     }
 
-    /* Estilos Dashboard Interno */
-    .header-panel {
-      background: #032463;
-      color: white;
-      padding: 20px;
-      border-radius: 6px;
-      margin-bottom: 25px;
-      position: relative;
-    }
-
-    .header-panel h1 {
-      margin: 0 0 10px 0;
-      font-size: 24px;
-    }
-
-    .logout-btn {
-      position: absolute;
-      right: 20px;
-      top: 20px;
-      background: #e74c3c;
-      color: white;
-      border: none;
-      padding: 8px 15px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
     .kpi-card {
       background: #ffffff;
       border-radius: 12px;
@@ -400,71 +368,6 @@
       margin-top: 2px;
     }
 
-    .section-title {
-      color: #2c3e50;
-      border-bottom: 2px solid #bdc3c7;
-      padding-bottom: 5px;
-      margin-top: 30px;
-      margin-bottom: 15px;
-      font-size: 18px;
-    }
-
-    .table-container {
-      background: white;
-      border-radius: 6px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-      overflow-x: auto;
-      max-height: 350px;
-      overflow-y: auto;
-    }
-
-    .container-custom > table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    .container-custom > table th {
-      background-color: #e2e7ef;
-      color: #032463;
-      padding: 12px 10px;
-      font-weight: 600;
-      position: sticky;
-      top: 0;
-      border-bottom: 2px solid #cbd5e1;
-      z-index: 10;
-      vertical-align: middle;
-    }
-
-    .container-custom > table td {
-      padding: 10px;
-      border-bottom: 1px solid #ebeef5;
-      vertical-align: middle;
-    }
-
-    .empty-row {
-      text-align: center;
-      color: #909399;
-      padding: 20px;
-      font-style: italic;
-    }
-
-    .status-apto {
-      color: #2e7d32 !important;
-      font-weight: bold;
-    }
-
-    .status-condiciones {
-      color: #b7950b !important;
-      font-weight: bold;
-    }
-
-    .status-no-apto {
-      color: #c0392b !important;
-      font-weight: bold;
-    }
-
     .loader {
       display: none;
       text-align: center;
@@ -473,9 +376,6 @@
       color: #3498db;
     }
 
-    /* ==========================================================
-       ESTILOS DEL MODAL POPUP CON BLUR Y CARRUSEL DE PLANES SMI
-       ========================================================== */
     .modal-planes-overlay {
       display: none;
       position: fixed;
@@ -542,7 +442,6 @@
       transform: scale(1.1);
     }
 
-    /* Contenedor e Interfaz del Carrusel */
     .carousel-container {
       position: relative;
       background: #ffffff;
@@ -746,9 +645,6 @@
       }
     }
 
-    /* ==========================================================
-       ESTILOS SISCO - DATOS DE CUENTA, PESTAÑAS, HERRAMIENTAS Y MODALES
-       ========================================================== */
     .sisco-account-card {
       background: #ffffff;
       border-radius: 16px;
@@ -957,6 +853,58 @@
       padding: 12px 22px;
     }
 
+    /* Estilos del Croquis de Planta PNG */
+    .croquis-lienzo {
+      position: relative;
+      width: 100%;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 280px;
+    }
+
+    .croquis-lienzo.modo-edicion {
+      border-color: #0b3b6f;
+      cursor: crosshair;
+    }
+
+    .croquis-lienzo img.croquis-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .punto-croquis {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.15s ease;
+    }
+
+    .punto-croquis:hover {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 10;
+    }
+
+    .punto-vigente { background-color: #198754; }
+    .punto-por-vencer { background-color: #eab308; color: #111827; }
+    .punto-vencida { background-color: #dc3545; }
+    .punto-sin-oblea { background-color: #0b3b6f; }
+
     @media (max-width: 992px) {
       .sisco-data-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -981,7 +929,6 @@
     <!-- Vista de Login -->
     <div id="loginView" class="view-section active-view">
 
-      <!-- Lado Izquierdo: Fotos Dinámicas -->
       <div class="login-photo-panel">
         <div id="bg1" class="login-bg" style="opacity: 1;"></div>
         <div id="bg2" class="login-bg" style="opacity: 0;"></div>
@@ -997,7 +944,6 @@
         </div>
       </div>
 
-      <!-- Lado Derecho: Logo Arriba + Formulario -->
       <div class="login-form-panel">
         <div class="login-right-top">
           <div class="login-logo-box">
@@ -1045,11 +991,9 @@
     <!-- Vista Dashboard Interna -->
     <div id="dashboardView" class="view-section">
 
-      <!-- ENCABEZADO PROFESIONAL SISCO -->
       <div class="sisco-dash-header mb-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
 
-          <!-- Marca + Nombre de Empresa -->
           <div class="d-flex align-items-center gap-3">
             <div class="sisco-dash-logo-box">
               <img
@@ -1068,7 +1012,6 @@
             </div>
           </div>
 
-          <!-- Acciones: Plan + Botón Ver Planes + Cerrar Sesión -->
           <div class="d-flex flex-column align-items-start align-items-md-end gap-2 w-100 w-md-auto">
             <div class="d-flex align-items-center gap-2 flex-wrap">
               <div class="sisco-plan-pill">
@@ -1098,7 +1041,6 @@
         </div>
       </div>
 
-      <!-- DATOS DE LA CUENTA -->
       <div class="sisco-account-card">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
           <div class="d-flex align-items-center gap-2">
@@ -1140,13 +1082,16 @@
         </div>
       </div>
 
-      <!-- RESUMEN RÁPIDO DE FLOTA Y VENCIMIENTOS -->
       <div id="resumenFlotaPanel" class="row g-3 mb-4"></div>
 
       <!-- PESTAÑAS DE NAVEGACIÓN -->
       <div class="sisco-tabs-bar" id="contenedorPestanas">
         <button class="nav-tab-custom active" id="tabEquipos" onclick="cambiarPestana('equipos')">
           <i class="fa-solid fa-list-check me-2"></i>Equipos e Historial
+        </button>
+
+        <button class="nav-tab-custom" id="tabCroquis" onclick="cambiarPestana('croquis')">
+          <i class="fa-solid fa-map-location-dot me-2"></i>Croquis de Planta
         </button>
 
         <button class="nav-tab-custom" id="tabMantenimientos" onclick="cambiarPestana('mantenimientos')">
@@ -1204,6 +1149,59 @@
         <div id="acordeonEquipos"></div>
       </div>
 
+      <!-- VISTA CROQUIS DE PLANTA PNG -->
+      <div id="vistaCroquis" class="pestana-contenido d-none">
+        <div class="sisco-module-placeholder">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+            <div>
+              <h5 class="fw-bold m-0 sisco-section-heading">
+                <i class="fa-solid fa-map-location-dot me-2"></i>Croquis Interactivo de Planta
+              </h5>
+              <small class="text-muted">Tocá un punto para ver los datos y foto del equipo. Verde: vigente · Amarillo: por vencer · Rojo: vencido.</small>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <button type="button" id="btnToggleEdicionCroquis" onclick="activarModoEdicionConPin()" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                <i class="fa-solid fa-lock me-1"></i>Editar croquis (PIN)
+              </button>
+            </div>
+          </div>
+
+          <div id="panelEdicionCroquis" class="d-none bg-light border rounded-3 p-3 mb-3">
+  <div class="row g-2 align-items-center">
+    <div class="col-md-5">
+      <label class="form-label small fw-bold mb-1">Subir / Reemplazar Croquis (JPG, PNG, WEBP...)</label>
+      <input type="file" id="inputCroquisPng" accept="image/*" onchange="subirCroquisPng(event)" class="form-control form-control-sm">
+    </div>
+    <div class="col-md-5">
+      <label class="form-label small fw-bold mb-1">Equipo para el próximo punto</label>
+      <select id="selectEquipoNuevoPunto" class="form-select form-select-sm"></select>
+    </div>
+    <div class="col-md-2 d-flex gap-1 align-items-end">
+      <button type="button" onclick="confirmarEliminarCroquis()" class="btn btn-sm btn-outline-danger w-50 rounded-pill" title="Eliminar croquis">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+      <button type="button" onclick="salirModoEdicionCroquis()" class="btn btn-sm btn-outline-secondary w-50 rounded-pill">
+        Salir
+      </button>
+    </div>
+  </div>
+</div>
+            <small class="text-muted d-block mt-2">
+              <i class="fa-solid fa-circle-info me-1"></i>Con la edición activa, hacé clic o tocá sobre el croquis para fijar el punto del equipo seleccionado. En modo edición, tocar un punto permite eliminarlo.
+            </small>
+          </div>
+
+          <div id="croquisLienzo" class="croquis-lienzo" onclick="manejarClickEnCroquis(event)">
+            <div id="croquisSinImagen" class="text-center py-5 px-3 text-muted">
+              <i class="fa-regular fa-image fa-2x mb-2"></i>
+              <p class="mb-0 small">Todavía no hay un croquis cargado para este cliente.</p>
+            </div>
+            <img id="croquisImagenPng" src="" alt="Croquis de Planta" class="croquis-img d-none">
+          </div>
+        </div>
+      </div>
+
       <div id="vistaMantenimientos" class="pestana-contenido d-none">
         <div class="sisco-module-placeholder">
           <div class="sisco-module-badge">
@@ -1228,36 +1226,24 @@
         </div>
       </div>
 
-    </div> <!-- Cierre dashboardView -->
+    </div>
 
-  </div> <!-- Cierre container-custom -->
+  </div>
 
-  <!-- ==========================================================
-       MODAL POPUP EMERGENTE CON BLUR PARA PLANES SMI / SISCO
-       ========================================================== -->
+  <!-- MODAL POPUP EMERGENTE CON BLUR PARA PLANES SMI / SISCO -->
   <div id="modalPlanes" class="modal-planes-overlay" onclick="cerrarModalPlanesAfuera(event)">
     <div class="modal-planes-content" onclick="event.stopPropagation()">
-
-      <!-- Botón Cerrar (X) -->
       <button class="btn-close-modal" onclick="cerrarModalPlanes()" title="Cerrar">&times;</button>
-
-      <!-- CARRUSEL INTERACTIVO DE PLANES -->
       <div class="carousel-container">
         <button class="nav-arrow arrow-left" id="prevBtn" onclick="changePlan(-1)">❮</button>
-
-        <div class="plan-card" id="planCard">
-          <!-- Contenido inyectado dinámicamente mediante JS -->
-        </div>
-
+        <div class="plan-card" id="planCard"></div>
         <button class="nav-arrow arrow-right" id="nextBtn" onclick="changePlan(1)">❯</button>
-
         <div class="dots-container" id="dotsContainer"></div>
       </div>
-
     </div>
   </div>
 
-  <!-- MODAL DE INTERACCIÓN DEL CLIENTE (SOLICITUD DE INSPECCIÓN / REPORTE DE FALLA) -->
+  <!-- MODAL DE INTERACCIÓN DEL CLIENTE -->
   <div class="modal fade sisco-modal" id="modalInteraccionCliente" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content shadow-lg">
@@ -1320,11 +1306,10 @@
     </div>
   </div>
 
-  <!-- Script JS de Bootstrap necesario para el funcionamiento interactivo del Acordeón -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby-QL_p9vqirXwlDiYALBzJRL81zXGv5yGW6-ZaqggMiO_Q_GvA1S4d6g_FzneD5XdG/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzXaA3d0rJAsTyEbFOeeZ2A0UM5GE-yP04Wv0YIEFfgI3RVE8uSCNb4nnZYgY17sAYf/exec";
 
     var fotosSlideshow = [
       "https://lh3.googleusercontent.com/d/1R614UcyKjdMKUW1CD2blQJMfjMEqICzZ",
@@ -1343,6 +1328,10 @@
       obleas: []
     };
 
+    let pinCroquisValidado = "";
+    let modoEdicionCroquis = false;
+    let estadoCroquisActual = { croquisUrl: "", puntos: [] };
+
     function escaparHTML(valor) {
       return String(valor ?? "")
         .replace(/&/g, "&amp;")
@@ -1350,6 +1339,16 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function convertirLinkDriveImagen_(url) {
+      var raw = String(url || "").trim();
+      if (!raw) return "";
+      var matchId = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (matchId && matchId[1]) {
+        return "https://drive.google.com/thumbnail?id=" + matchId[1] + "&sz=w800";
+      }
+      return raw;
     }
 
     function precargarImagenes() {
@@ -1593,6 +1592,7 @@
       renderizarMantenimientos(data.mantenimientos, data.equipos);
       renderizarReparaciones(data.reparaciones, data.equipos);
       evaluarPermisosMembresia(data.membresia);
+      cargarCroquisDesdeBackend();
 
       const linkDrive = data.datosCliente.LINK_DRIVE || data.datosCliente["LINK DRIVE"] || data.datosCliente.LINK || data.datosCliente.DRIVE || "";
       const btnDrive = document.getElementById("btnDrive");
@@ -1808,6 +1808,306 @@
       a.download = "flota_" + (window.sesionClienteActual.idCliente || "cliente") + ".csv";
       a.click();
       URL.revokeObjectURL(url);
+    }
+
+    // --- CROQUIS DE PLANTA PNG + PIN ---
+    function cargarCroquisDesdeBackend() {
+      var idCli = window.sesionClienteActual && window.sesionClienteActual.idCliente;
+      if (!idCli) return;
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ accion: "obtener_croquis", idCliente: idCli })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(resp) {
+        if (resp && resp.success) {
+          estadoCroquisActual = {
+            croquisUrl: resp.croquisUrl || "",
+            puntos: Array.isArray(resp.puntos) ? resp.puntos : []
+          };
+          renderizarCroquisYPinPoints();
+          poblarSelectEquiposCroquis();
+        }
+      })
+      .catch(function(err) {
+        console.error("Error croquis:", err);
+      });
+    }
+
+    function poblarSelectEquiposCroquis() {
+      var sel = document.getElementById("selectEquipoNuevoPunto");
+      if (!sel) return;
+      var equipos = (window.sesionClienteActual && window.sesionClienteActual.equipos) || [];
+      sel.innerHTML = "";
+      equipos.forEach(function(eq) {
+        var idEq = eq.ID_EQUIPO || eq["ID EQUIPO"] || eq.idEquipo || "";
+        var nomEq = eq.EQUIPO || eq.equipo || "";
+        var opt = document.createElement("option");
+        opt.value = idEq;
+        opt.textContent = (idEq ? idEq + " - " : "") + nomEq;
+        sel.appendChild(opt);
+      });
+    }
+
+    function obtenerClaseColorEquipoCroquis(idEquipo) {
+      var obleas = (window.sesionClienteActual && window.sesionClienteActual.obleas) || [];
+      var ob = obtenerObleaMasReciente(idEquipo, obleas);
+      var info = evaluarEstadoOblea(ob);
+      if (info.estado === "VENCIDA") return "punto-vencida";
+      if (info.estado === "POR_VENCER") return "punto-por-vencer";
+      if (info.estado === "VIGENTE") return "punto-vigente";
+      return "punto-sin-oblea";
+    }
+
+    function renderizarCroquisYPinPoints() {
+      var lienzo = document.getElementById("croquisLienzo");
+      var img = document.getElementById("croquisImagenPng");
+      var vacio = document.getElementById("croquisSinImagen");
+      if (!lienzo || !img || !vacio) return;
+
+      lienzo.querySelectorAll(".punto-croquis").forEach(function(el) { el.remove(); });
+
+      if (estadoCroquisActual.croquisUrl) {
+        img.src = estadoCroquisActual.croquisUrl;
+        img.classList.remove("d-none");
+        vacio.classList.add("d-none");
+      } else {
+        img.classList.add("d-none");
+        vacio.classList.remove("d-none");
+      }
+
+      estadoCroquisActual.puntos.forEach(function(pt, idx) {
+        var pinEl = document.createElement("button");
+        pinEl.type = "button";
+        pinEl.className = "punto-croquis " + obtenerClaseColorEquipoCroquis(pt.idEquipo);
+        pinEl.style.left = pt.xPct + "%";
+        pinEl.style.top = pt.yPct + "%";
+        pinEl.title = pt.idEquipo;
+        pinEl.textContent = String(idx + 1);
+
+        pinEl.onclick = function(ev) {
+          ev.stopPropagation();
+          if (modoEdicionCroquis) {
+            Swal.fire({
+              title: "Punto: " + pt.idEquipo,
+              text: "¿Querés eliminar este punto del croquis?",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#dc2626",
+              confirmButtonText: "Eliminar punto",
+              cancelButtonText: "Cancelar"
+            }).then(function(r) {
+              if (r.isConfirmed) eliminarPuntoCroquis(pt.idPunto);
+            });
+          } else {
+            abrirPopupEquipoCroquis(pt.idEquipo);
+          }
+        };
+
+        lienzo.appendChild(pinEl);
+      });
+    }
+
+    function abrirPopupEquipoCroquis(idEquipo) {
+      var equipos = (window.sesionClienteActual && window.sesionClienteActual.equipos) || [];
+      var obleas = (window.sesionClienteActual && window.sesionClienteActual.obleas) || [];
+      var eq = equipos.find(function(e) {
+        var id = e.ID_EQUIPO || e["ID EQUIPO"] || e.idEquipo || "";
+        return String(id).trim() === String(idEquipo).trim();
+      });
+
+      if (!eq) {
+        Swal.fire("Equipo", "ID Equipo: " + idEquipo, "info");
+        return;
+      }
+
+      var nom = eq.EQUIPO || eq.equipo || "-";
+      var cap = eq.CAPACIDAD || eq.capacidad || "-";
+      var ubi = eq.UBICACIÓN || eq.UBICACION || eq.ubicacion || "-";
+      var fotoRaw = eq.FOTO || eq.IMAGEN || eq.LINK_FOTO || eq.URL_FOTO || eq.DRIVE || "";
+      var fotoUrl = convertirLinkDriveImagen_(fotoRaw);
+      var ob = obtenerObleaMasReciente(idEquipo, obleas);
+      var estOb = evaluarEstadoOblea(ob);
+      var venc = ob ? (ob["FECHA VENCIMIENTO"] || ob.fechaVencimiento || "-") : "-";
+
+      var htmlPopup = `
+        <div class="text-start" style="font-size: 13px;">
+          ${fotoUrl ? `<img src="${escaparHTML(fotoUrl)}" alt="${escaparHTML(nom)}" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-bottom:12px;">` : ""}
+          <p class="mb-1"><strong>ID Equipo:</strong> ${escaparHTML(idEquipo)}</p>
+          <p class="mb-1"><strong>Equipo:</strong> ${escaparHTML(nom)}</p>
+          <p class="mb-1"><strong>Capacidad:</strong> ${escaparHTML(cap)}</p>
+          <p class="mb-1"><strong>Ubicación:</strong> ${escaparHTML(ubi)}</p>
+          <p class="mb-0"><strong>Estado Oblea:</strong> <span class="badge ${estOb.badgeClass}">${escaparHTML(estOb.label)}</span> (Venc.: ${escaparHTML(venc)})</p>
+        </div>
+      `;
+
+      Swal.fire({
+        title: nom,
+        html: htmlPopup,
+        confirmButtonColor: "#0b3b6f",
+        confirmButtonText: "Cerrar"
+      });
+    }
+
+    function activarModoEdicionConPin() {
+      if (modoEdicionCroquis) {
+        salirModoEdicionCroquis();
+        return;
+      }
+      Swal.fire({
+        title: "PIN de Edición SMI",
+        input: "password",
+        inputLabel: "Ingresá el PIN para editar el croquis",
+        inputPlaceholder: "••••",
+        showCancelButton: true,
+        confirmButtonColor: "#0b3b6f",
+        confirmButtonText: "Verificar",
+        cancelButtonText: "Cancelar",
+        showLoaderOnConfirm: true,
+        preConfirm: function(pinIngresado) {
+          if (!pinIngresado) {
+            Swal.showValidationMessage("Ingresá un PIN.");
+            return false;
+          }
+          return fetch(WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ accion: "validar_pin_croquis", pin: pinIngresado })
+          })
+          .then(function(r) { return r.json(); })
+          .then(function(resp) {
+            if (!resp || !resp.success) {
+              throw new Error((resp && resp.message) || "PIN incorrecto.");
+            }
+            return pinIngresado;
+          })
+          .catch(function(err) {
+            Swal.showValidationMessage(err.message || "Error al validar PIN.");
+            return false;
+          });
+        }
+      }).then(function(res) {
+        if (!res.isConfirmed || !res.value) return;
+        pinCroquisValidado = res.value;
+        modoEdicionCroquis = true;
+        document.getElementById("panelEdicionCroquis").classList.remove("d-none");
+        document.getElementById("croquisLienzo").classList.add("modo-edicion");
+        document.getElementById("btnToggleEdicionCroquis").innerHTML = '<i class="fa-solid fa-unlock me-1"></i>Editando croquis';
+      });
+    }
+
+    function salirModoEdicionCroquis() {
+      modoEdicionCroquis = false;
+      pinCroquisValidado = "";
+      document.getElementById("panelEdicionCroquis").classList.add("d-none");
+      document.getElementById("croquisLienzo").classList.remove("modo-edicion");
+      document.getElementById("btnToggleEdicionCroquis").innerHTML = '<i class="fa-solid fa-lock me-1"></i>Editar croquis (PIN)';
+    }
+
+    function subirCroquisPng(event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      var esImagen = (file.type && file.type.toLowerCase().indexOf("image/") === 0) ||
+                     /\.(png|jpg|jpeg|webp|gif)$/i.test(file.name || "");
+      if (!esImagen) {
+        Swal.fire("Formato requerido", "Seleccioná un archivo de imagen válido (JPG, PNG, WEBP, etc.).", "warning");
+        return;
+      }
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "guardar_croquis_png",
+            pin: pinCroquisValidado,
+            idCliente: window.sesionClienteActual.idCliente,
+            nombreArchivo: file.name,
+            mimeType: file.type || "image/jpeg",
+            imagenBase64: e.target.result
+          })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(resp) {
+          if (resp.success) {
+            estadoCroquisActual.croquisUrl = resp.croquisUrl;
+            renderizarCroquisYPinPoints();
+            Swal.fire("Listo", resp.message, "success");
+          } else {
+            Swal.fire("Error", resp.message, "error");
+          }
+        })
+        .catch(function(err) {
+          Swal.fire("Error de conexión", err.message, "error");
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function manejarClickEnCroquis(ev) {
+      if (!modoEdicionCroquis) return;
+      var img = document.getElementById("croquisImagenPng");
+      if (!img || img.classList.contains("d-none")) {
+        Swal.fire("Sin croquis", "Primero subí el croquis en formato PNG.", "info");
+        return;
+      }
+
+      var idEq = document.getElementById("selectEquipoNuevoPunto").value;
+      if (!idEq) {
+        Swal.fire("Sin equipo", "Seleccioná un equipo de la lista.", "warning");
+        return;
+      }
+
+      var rect = img.getBoundingClientRect();
+      var xPct = ((ev.clientX - rect.left) / rect.width) * 100;
+      var yPct = ((ev.clientY - rect.top) / rect.height) * 100;
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "guardar_punto_croquis",
+          pin: pinCroquisValidado,
+          idCliente: window.sesionClienteActual.idCliente,
+          idEquipo: idEq,
+          xPct: xPct,
+          yPct: yPct
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(resp) {
+        if (resp.success) {
+          estadoCroquisActual.puntos.push(resp.punto);
+          renderizarCroquisYPinPoints();
+        } else {
+          Swal.fire("Error", resp.message, "error");
+        }
+      });
+    }
+
+    function eliminarPuntoCroquis(idPunto) {
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "eliminar_punto_croquis",
+          pin: pinCroquisValidado,
+          idPunto: idPunto
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(resp) {
+        if (resp.success) {
+          estadoCroquisActual.puntos = estadoCroquisActual.puntos.filter(function(p) { return p.idPunto !== idPunto; });
+          renderizarCroquisYPinPoints();
+        } else {
+          Swal.fire("Error", resp.message, "error");
+        }
+      });
     }
 
     function abrirModalInteraccionEquipo(accion, idEquipo, nombreEquipo) {
@@ -2077,7 +2377,8 @@
         tabRep.innerHTML = `<i class="fa-solid fa-lock me-2"></i>Reparaciones`;
       }
     }
-function cambiarPestana(pestana) {
+
+    function cambiarPestana(pestana) {
       if (pestana === "mantenimientos" && membresiaUsuario === "SMI ESSENTIAL") {
         Swal.fire({
           title: "Módulo No Incluido",
@@ -2128,6 +2429,10 @@ function cambiarPestana(pestana) {
       if (pestana === "equipos") {
         document.getElementById("tabEquipos").classList.add("active");
         document.getElementById("vistaEquipos").classList.remove("d-none");
+      } else if (pestana === "croquis") {
+        document.getElementById("tabCroquis").classList.add("active");
+        document.getElementById("vistaCroquis").classList.remove("d-none");
+        renderizarCroquisYPinPoints();
       } else if (pestana === "mantenimientos") {
         document.getElementById("tabMantenimientos").classList.add("active");
         document.getElementById("vistaMantenimientos").classList.remove("d-none");
@@ -2138,6 +2443,7 @@ function cambiarPestana(pestana) {
     }
 
     function logout() {
+      salirModoEdicionCroquis();
       document.getElementById("txtUsuario").value = "";
       document.getElementById("txtPassword").value = "";
       window.sesionClienteActual = {
@@ -2153,9 +2459,6 @@ function cambiarPestana(pestana) {
       document.getElementById("loginView").classList.add("active-view");
     }
 
-    /* ==========================================================
-       LÓGICA DEL CARRUSEL Y MODAL DE PLANES SISCO / SMI
-       ========================================================== */
     const planesData = [
       {
         nombre: "SMI ESSENTIAL",
@@ -2339,6 +2642,49 @@ function cambiarPestana(pestana) {
 
       const bsModal = bootstrap.Modal.getOrCreateInstance(document.getElementById("modalDetalleEquipo"));
       bsModal.show();
+    }
+
+    function confirmarEliminarCroquis() {
+      if (!modoEdicionCroquis) return;
+      if (!estadoCroquisActual.croquisUrl) {
+        Swal.fire("Sin croquis", "Este cliente no tiene un croquis cargado.", "info");
+        return;
+      }
+
+      Swal.fire({
+        title: "¿Eliminar croquis?",
+        text: "Se quitará la imagen del croquis de este cliente.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#dc2626",
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar"
+      }).then(function(res) {
+        if (!res.isConfirmed) return;
+
+        fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "eliminar_croquis",
+            pin: pinCroquisValidado,
+            idCliente: window.sesionClienteActual.idCliente
+          })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(resp) {
+          if (resp.success) {
+            estadoCroquisActual.croquisUrl = "";
+            renderizarCroquisYPinPoints();
+            Swal.fire("Eliminado", resp.message, "success");
+          } else {
+            Swal.fire("Error", resp.message, "error");
+          }
+        })
+        .catch(function(err) {
+          Swal.fire("Error de conexión", err.message, "error");
+        });
+      });
     }
   </script>
 </body>
